@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+  <h1>{{ product.name }}</h1>
+  {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width:400px;">
+  {% endif %}
+  <p>Price: ₹{{ product.price }}</p>
+  <p>{{ product.description|linebreaks }}</p>
+  <p>Stock: {{ product.stock }}</p>
+  {% if product.stock < 1 %}
+    <p><strong>Out of Stock</strong></p>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'shop:add-to-cart' product.pk %}">
+      {% csrf_token %}
+      <label>Qty: <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+      <button type="submit" {% if product.stock < 1 %}disabled{% endif %}>Add to cart</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'login' %}?next={{ request.path }}">Login</a> to add to cart.</p>
+  {% endif %}
+{% endblock %}

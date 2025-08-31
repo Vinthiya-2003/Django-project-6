@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 1rem; }
+header nav a { margin-right: 1rem; }
+.grid { display:flex; flex-wrap:wrap; gap:1rem; }
+.card { border:1px solid #ddd; padding:0.5rem; width:200px; }
+.messages { list-style:none; padding:0; color:green; }
